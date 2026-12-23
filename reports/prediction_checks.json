@@ -1,27 +1,27 @@
 {
-  "candidate": "Linear level + LightGBM robust log RPM",
+  "candidate": "Daily residual level plus LightGBM",
   "fit_rows": 47325,
   "excluded_fit_rows": 675,
   "validation": {
     "n": 12000,
-    "min": 187.97415316354179,
-    "median": 1993.01446979292,
-    "mean": 2307.2639644695273,
-    "max": 6653.215101189455
+    "min": 191.6114700458132,
+    "median": 2066.5055206040292,
+    "mean": 2393.5488188312625,
+    "max": 6929.890677332735
   },
   "december": {
     "n": 31,
-    "min": 803.424404363905,
-    "median": 811.8461310735399,
-    "mean": 813.3734051086426,
-    "max": 823.9899661022953
+    "min": 837.297263272236,
+    "median": 851.6576960880626,
+    "mean": 852.1977355326936,
+    "max": 867.3754965084041
   },
   "december_without_index": {
     "n": 31,
-    "min": 818.7504469534032,
-    "median": 827.0107103595684,
-    "mean": 827.6393882407372,
-    "max": 837.1296602347448
+    "min": 852.0926313682854,
+    "median": 854.4140532085596,
+    "mean": 854.4151775512448,
+    "max": 856.7417994778478
   },
   "december_daily_index": {
     "n": 31,
@@ -32,21 +32,30 @@
   },
   "validation_rate_per_mile": {
     "n": 12000,
-    "min": 1.6482673215389623,
-    "median": 2.1006154133752766,
-    "mean": 2.139207535671913,
-    "max": 3.4074987758427455
+    "min": 1.7170752496723698,
+    "median": 2.17877935881196,
+    "mean": 2.21954781324086,
+    "max": 3.442983769772756
   },
   "validation_rpm_outside_fit_bounds": 0,
-  "december_max_daily_change": 7.99394999897379,
-  "december_max_change_date": "2025-12-20",
+  "december_max_daily_change": 10.65904360768343,
+  "december_max_change_date": "2025-12-24",
   "december_outside_historical_range": 0,
-  "december_market_vs_no_market_mean_abs_difference": 14.265983132094458,
+  "december_market_vs_no_market_mean_abs_difference": 7.936379855979607,
   "historical_comparable_lane": {
     "n": 21,
     "min": 757.93,
     "median": 807.89,
     "mean": 823.3142857142857,
     "max": 934.37
-  }
+  },
+  "daily_level_coefficients": {
+    "intercept": 0.5763748594493996,
+    "days_since_origin": 0.00021129867163848523,
+    "daily_market_index": 0.14255160414532314
+  },
+  "december_level_log_range": [
+    0.7657625267996976,
+    0.8010553477558504
+  ]
 }

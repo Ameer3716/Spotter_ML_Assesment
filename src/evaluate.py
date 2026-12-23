@@ -15,10 +15,10 @@ from models import Candidate, Fitted
 from split import FOLDS, HOLDOUT
 
 
-def rows_with_errors(model, fit, test):
+def rows_with_errors(model, fit, test, prediction=None):
     seen = set(fit.pickup) | set(fit.delivery)
     result = test[["load_id","date","pickup","delivery","distance","equipment","posted_rate"]].copy()
-    result["prediction"] = model.predict(test)
+    result["prediction"] = model.predict(test) if prediction is None else prediction
     result["error"] = result.prediction - result.posted_rate
     result["absolute_error"] = result.error.abs()
     result["in_range"] = in_price_range(test)
@@ -51,26 +51,26 @@ def worst(rows,name):
             "max_in_range_error":float(rows.loc[rows.in_range,"absolute_error"].max())}
 
 
-def plot_holdout(rows):
+def plot_holdout(rows, *, name="07_holdout", label="holdout"):
     fig,axes=plt.subplots(1,2,figsize=(9.8,3.6),layout="constrained")
     good=rows.loc[rows.in_range]
     hb=axes[0].hexbin(good.posted_rate,good.prediction,gridsize=36,mincnt=1,bins="log",cmap="Blues")
     bound=max(float(good.posted_rate.max()),float(good.prediction.max()))
     axes[0].plot([0,bound],[0,bound],linestyle=":",color="#C1632F")
-    axes[0].set(xlabel="Actual price ($)",ylabel="Predicted price ($)",title="In-range holdout prices")
+    axes[0].set(xlabel="Actual price ($)",ylabel="Predicted price ($)",title=f"In-range {label} prices")
     fig.colorbar(hb,ax=axes[0],label="Rows")
     named=good.groupby("distance_band",observed=True).absolute_error.mean()
     axes[1].bar(named.index,named,color="#007E80")
     axes[1].tick_params(axis="x",rotation=22)
     axes[1].set(ylabel="MAE ($)",xlabel="Road miles",title="In-range error by distance")
-    save_plot(fig,"07_holdout")
+    save_plot(fig,name)
 
 
 def main():
     dest = REPORTS/"holdout.json"
     if dest.exists():
         raise RuntimeError("Final holdout already scored. Read reports/holdout.json.")
-    config = Candidate(**json.loads((REPORTS/"selected_model.json").read_text(encoding="utf-8")))
+    config = Candidate(**json.loads((REPORTS/"original_selected_model.json").read_text(encoding="utf-8")))
     frame = load_csv("train_test")
     dev = []
     gap = {}

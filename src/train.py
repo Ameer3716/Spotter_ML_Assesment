@@ -15,7 +15,7 @@ import pandas as pd
 
 from audit import DATA, REPORTS, ROOT, city_coordinates, load_csv, safe_json
 from clean import in_price_range
-from models import Candidate, Fitted
+from models import Candidate, Fitted, daily_level_features
 
 
 def description(values):
@@ -103,6 +103,14 @@ def main():
                                                                                  historical.posted_rate.max())).sum()),
            "december_market_vs_no_market_mean_abs_difference":float(np.abs(out.predicted_rate-counterfactual).mean()),
            "historical_comparable_lane":description(historical.posted_rate)}
+    if candidate.trend == "daily_alternating":
+        stats["daily_level_coefficients"] = {
+            "intercept":float(model.level.intercept_),
+            **{name:float(value) for name,value in zip(model.level.feature_names_in_,model.level.coef_,strict=True)},
+        }
+        level_inputs = daily_level_features(model.cleaner.transform(december),market=True)
+        stats["december_level_log_range"] = [float(model.level.predict(level_inputs).min()),
+                                              float(model.level.predict(level_inputs).max())]
     # Compute and check all outputs before replacing any supplied fields.
     write_csv(submitted,ROOT/"validation_predictions.csv")
     write_csv(out,December_path)

@@ -120,80 +120,76 @@ def page(d,label_text,title):
     d.add_heading(title,level=1)
 
 
+
 def main():
-    audit,split,baselines,comp,holdout,pred,dev=(read(n) for n in
-          ("audit","splits","baselines","model_comparison","holdout","prediction_checks","development_errors"))
+    audit, trend, september, original, pred = (read(n) for n in
+        ("audit","trend_comparison","revised_september_october","holdout","prediction_checks"))
     decisions=(ROOT/"docs"/"decisions.md").read_text(encoding="utf-8-sig")
-    assert all(f"Step {i} |" in decisions for i in range(1,11))
+    assert "Price level revision" in decisions
     data=audit["inputs"]
-    all_h,clean_h=holdout["scores"]["all"],holdout["scores"]["in_range"]
-    picked=comp["chosen"]
-    actual_day=pred["december_max_change_date"]
+    all_h, clean_h = september["scores"]["all"], september["scores"]["in_range"]
+    baseline = trend["averages"]["Current"]["all"]
+    selected = trend["averages"][trend["selected"]]["all"]
     d=setup()
     label(d,"Machine Learning Engineer assessment")
     d.add_heading("Spotter Freight Rate Prediction",0)
     caption(d,f"Ameer Sultan  |  {date.today().strftime('%d %B %Y')}")
-    body(d,f"The model estimates a truckload's posted price in dollars. It uses Ridge to estimate log price per mile, then uses LightGBM to correct the remaining error. Full September and October holdout MAE was {dollars(all_h['mae'])}. In-range MAE was {dollars(clean_h['mae'])}. The model underestimated prices in that period, especially on long trips.")
+    body(d,f"The revised model separates a daily price level from the effects of an individual load. It averaged {dollars(selected['mae'])} full-window MAE across six rolling tests, versus {dollars(baseline['mae'])} for the original model. On September and October, revised MAE was {dollars(all_h['mae'])}. Those months influenced the revision and model selection, so this is a retrospective score.")
     d.add_heading("Assessment requirements",2)
     table(d,["Requirement","Evidence","Status"],[
-        ("Reproducible code and dependencies","One command rebuilds both CSVs. A separate command runs Spotter's scorer.","Local commit ready"),
+        ("Reproducible code and dependencies","One command rebuilds both CSVs. A separate command runs the original scorer.","Reproduced"),
         ("Validation rate for each ID",f"{pred['validation']['n']:,} finite, positive predictions in template order.","Scorer passed"),
-        ("Split and official December chart","Time windows, metrics and scorer chart appear in this report.","Complete"),
-        ("Accessible repository and camera-on video","Publish the repository and record the short walkthrough.","Pending delivery"),
+        ("Time split and December chart","Comparison windows, error metrics and the official chart are in this report.","Complete"),
     ],[2.05,3.43,1.45])
     d.add_heading("Data and corrections",2)
     train,valid=data["train_test"],data["validation"]
-    body(d,f"Training had {train['shape'][0]:,} labeled loads from January to October. Validation had {valid['shape'][0]:,} input-only loads from November to December. The audits found no duplicate IDs. {len(audit['new_cities'])} cities in validation were absent from training and appeared on {audit['new_city_rows']:,} loads.")
-    body(d,f"We took absolute weights for {train['numeric']['weight']['negative']} training and {valid['numeric']['weight']['negative']} validation rows. The fit median filled {train['missing']['weight']} and {valid['missing']['weight']} missing weights, with a flag. Same-date input medians filled {train['missing']['market_index']} training and {valid['missing']['market_index']} validation index values. We removed {pred['excluded_fit_rows']} suspect prices from final fitting and preserved every scoring and prediction row.")
-    body(d,f"Price per mile fell as mileage increased. The rank correlation was {audit['rpm_distance_spearman']:.2f}. Equipment bands had different median prices per mile. That made both inputs useful for the baseline and final model.")
+    body(d,f"Training had {train['shape'][0]:,} labeled loads from January to October. Validation had {valid['shape'][0]:,} input-only loads from November to December. The audits found no duplicate IDs. {len(audit['new_cities'])} new cities appeared on {audit['new_city_rows']:,} validation loads.")
+    body(d,f"We took absolute weights for {train['numeric']['weight']['negative']} training and {valid['numeric']['weight']['negative']} validation rows. Fit medians filled missing weights and we kept a missing flag. Same-day input medians filled missing market values. We excluded {pred['excluded_fit_rows']} suspect prices from final fitting and kept every scoring and prediction row.")
+    body(d,f"Price per mile fell as mileage increased. The rank correlation was {audit['rpm_distance_spearman']:.2f}. Equipment bands also had different median prices per mile, so the model uses both mileage and equipment.")
 
-    page(d,"Data and validation","Why the quote signal was excluded")
-    figure(d,REPORTS/"figures"/"01_quote_signal.png","Monthly plots show positive, negative and absent links between the quote signal and actual dollars per mile.")
-    q=comp["quote_diagnostic"]
-    caption(d,"The lines formed by most points flip direction across months and disappear in August. Each panel shows the Pearson correlation on all rows, including extreme prices.")
-    body(d,f"The field often resembled the answer or its reverse. When the signal changed in August, an isolated Ridge test scored {dollars(q['without_quote']['in_range']['mae'])} in-range without it and {dollars(q['with_quote']['in_range']['mae'])} with it. The submission pipeline blocks the field and its derivatives. The validation file supplies inputs only, so its true relationship to price cannot be checked.")
-    d.add_heading("Time split",2)
-    table(d,["Window","Fit rows","Test rows"],[
-        ("Jan to Apr fit, May to Jun test",f"{split['May to June']['fit']['rows']:,}",f"{split['May to June']['test']['rows']:,}"),
-        ("Jan to Jun fit, Jul to Aug test",f"{split['July to August']['fit']['rows']:,}",f"{split['July to August']['test']['rows']:,}"),
-        ("Jan to Aug fit, Sep to Oct final holdout",f"{split['September to October']['fit']['rows']:,}",f"{split['September to October']['test']['rows']:,}"),
-    ],[4.25,1.34,1.34])
-    body(d,"Two-month tests mirror the November and December forecast horizon. Each fit ends before its test begins. September and October were scored only after the model was frozen.")
-    city=comp["hidden_city_scores"]
-    body(d,f"The hidden-city test scored {split['Hidden cities']['test']['rows']:,} later trips for cities removed from fitting. In-range MAE was {dollars(city['with_geometry']['in_range']['mae'])} with geometry and {dollars(city['without_geometry']['in_range']['mae'])} without geometry.")
+    page(d,"Data and validation","The quote signal changed meaning")
+    figure(d,REPORTS/"figures"/"01_quote_signal.png","Monthly quote signal plots limited to actual prices between 1.20 and 4.00 dollars per mile.")
+    informative=[abs(v["distance_spearman"]) for v in audit["quote_by_month"].values()
+                 if abs(v["in_range_rpm_correlation"])>.75]
+    distance=audit["validation_quote_distance_by_month"]
+    caption(d,"Only actual prices from $1.20 to $4.00 per mile appear in the panels. Price per mile r is Pearson correlation on those rows. Road miles rho is Spearman correlation using the full month.")
+    body(d,f"The signal followed actual price per mile or its reverse during the informative months. The absolute road-mile rank correlations ranged from {min(informative):.2f} to {max(informative):.2f}, with the direction reversing across months. In the input-only validation file, road-mile correlations were {distance['2025-11']:+.2f} in November and {distance['2025-12']:+.2f} in December. Actual prices are unavailable there. The forecast uses neither the quote signal nor its derivatives.")
+    d.add_heading("What the time tests can tell us",2)
+    body(d,"The first model was checked on September and October before the price trend revision. This revision began after seeing its underprediction. We fit before the first of April, May, June, July, August and September, then test the next two calendar months. These windows overlap. September and October now inform model selection and are no longer an untouched holdout.")
+    body(d,"All three versions use the same labeled fit and test rows for each window. Model selection uses the mean of the six full-window MAEs, giving each window equal weight. Bias is predicted price minus actual price. Negative bias means the model priced loads too low.")
 
-    page(d,"Model comparison","Choosing the model")
-    body(d,"Features include road miles, log miles, equipment, corrected weight, a missing-weight flag, city identities, coordinate geometry, weekday and market index. Ridge learns a smooth distance curve and a linear market effect. LightGBM with Huber loss corrects residuals without taking market index directly, so the index keeps the linear behavior of the first stage.")
-    rows=[]
-    for name in ("Median RPM","Equipment and distance band","Ridge baseline"):
-        rows.append((name,
-              dollars(sum(v[name]["all"]["mae"] for v in baselines.values())/len(baselines)),
-              dollars(sum(v[name]["in_range"]["mae"] for v in baselines.values())/len(baselines))))
-    for family,nice in [("ridge","Ridge with tested feature sets"),("lgbm","LightGBM"),("xgb","XGBoost"),("cat","CatBoost"),("level","Ridge level plus LightGBM")]:
-        best=min((r for r in comp["entries"] if r["config"]["family"]==family),key=lambda r:r["mean_clean_mae"])
-        rows.append((nice,dollars(best["mean_full_mae"]),dollars(best["mean_clean_mae"])))
-    table(d,["Best variant by family","All-row MAE","In-range MAE"],rows,[3.95,1.49,1.49])
-    caption(d,"Mean MAE across the two development windows. In-range means an actual price of $1.20 to $4.00 per mile. The full score includes suspect prices.")
-    body(d,f"The selected model beat the strongest baseline in both windows. It averaged {dollars(picked['mean_clean_mae'])} in-range and {dollars(picked['mean_full_mae'])} overall. Direct dollar targets did worse in the Ridge and LightGBM trials. The chosen model exponentiates the log price per mile and multiplies it by the road miles.")
-    d.add_heading("Final holdout results",2)
-    table(d,["Rows","MAE","RMSE","MAPE","Median APE","R squared"],[
-        (f"{m['n']:,} {name}",dollars(m["mae"]),dollars(m["rmse"]),f"{m['mape']:.2f}%",f"{m['mdape']:.2f}%",f"{m['r2']:.4f}")
-        for name,m in [("all",all_h),("in range",clean_h)]
+    page(d,"Revised model comparison","Adding a price trend")
+    body(d,"The original estimates the log price per mile with Ridge and corrects the remaining error with LightGBM. Version A adds elapsed days to Ridge only. Version B fits a linear daily level to median residuals using elapsed days and the daily median market index, then fits LightGBM to the remaining error for individual loads. The stages alternate. The second model sees load and route features only.")
+    labels=["Current","Ridge days","Daily alternating"]
+    groups={}
+    for row in trend["windows"]:
+        groups.setdefault(row["window"],{})[row["model"]]=row["scores"]["all"]
+    def cell(values):
+        return f"{dollars(values['mae'])} / {values['bias']:+.2f}"
+    rows=[(window,*[cell(vals[label]) for label in labels]) for window,vals in groups.items()]
+    rows.append(("Mean",*[cell(trend["averages"][label]["all"]) for label in labels]))
+    table(d,["Test window","Original","A  Ridge days","B  Daily level"],rows,[1.56,1.79,1.79,1.79])
+    caption(d,"Cells show MAE in dollars followed by signed bias in dollars. The mean is unweighted across windows.")
+    july=groups["Jul to Aug"]
+    body(d,f"We chose version B by average MAE. Both versions were worse in July and August. The MAE there was {dollars(july['Current']['mae'])} for the original, {dollars(july['Ridge days']['mae'])} for A, and {dollars(july['Daily alternating']['mae'])} for B. Both trend versions overpredicted in that window.")
+    figure(d,REPORTS/"figures"/"08_trend_comparison.png","Six-window comparison of full-row dollar error and signed bias for all three models.")
+
+    page(d,"Results and delivery","Retrospective results and December")
+    table(d,["Sep to Oct","MAE","RMSE","MAPE","Median APE","Bias"],[
+        ("Original full",dollars(original["scores"]["all"]["mae"]),dollars(original["scores"]["all"]["rmse"]),
+         f"{original['scores']['all']['mape']:.2f}%",f"{original['scores']['all']['mdape']:.2f}%",dollars(original["scores"]["all"]["bias"])),
+        ("Revised full",dollars(all_h["mae"]),dollars(all_h["rmse"]),f"{all_h['mape']:.2f}%",f"{all_h['mdape']:.2f}%",dollars(all_h["bias"])),
+        ("Revised in range",dollars(clean_h["mae"]),dollars(clean_h["rmse"]),f"{clean_h['mape']:.2f}%",f"{clean_h['mdape']:.2f}%",dollars(clean_h["bias"])),
     ],[1.54,1.06,1.06,1.02,1.18,1.07])
-    short=holdout["breakouts"]["distance_band"]["Up to 350"]["in_range"]["mae"]
-    long=holdout["breakouts"]["distance_band"]["Over 1500"]["in_range"]["mae"]
-    body(d,f"In-range MAE rose from {dollars(short)} on loads up to 350 miles to {dollars(long)} above 1,500 miles. In-range predictions averaged {dollars(-clean_h['bias'])} below actual prices. All {holdout['worst']['outside_price_bounds']} largest holdout misses were outside the price filter. That does not explain the remaining underprediction.")
-
-    page(d,"Predictions and delivery","December fixed lane")
-    figure(d,ROOT/"scorer_results"/"candidate_december.png","Official December forecast for Lexington to Fort Wayne, with one model prediction per day.")
-    caption(d,"Spotter's unchanged scorer drew this chart from the completed CSV. Weekday and the daily market index vary with date. All physical inputs stay fixed.")
-    with_market,without_market=pred["december"],pred["december_without_index"]
-    hist=pred["historical_comparable_lane"]
-    body(d,f"The {with_market['n']} model predictions range from {dollars(with_market['min'])} to {dollars(with_market['max'])}. Removing market index gives {dollars(without_market['min'])} to {dollars(without_market['max'])}. The largest daily change is {dollars(pred['december_max_daily_change'])} on {actual_day}. Comparable training loads ranged from {dollars(hist['min'])} to {dollars(hist['max'])}.")
-    d.add_heading("How to reproduce",2)
-    body(d,"Set up Python using the README and place the supplied input files under data/. Run python src/train.py, then python src/check.py. The first command also writes reports/december_predictions.csv and reports/december_sensitivity.csv. Two clean-copy runs gave matching output hashes.")
-    d.add_heading("Limits",2)
-    body(d,"Training has no labeled November or December loads. The model uses validation input features for checks and daily market medians. It never fits on validation rows. It learns a weekday effect but assumes no holiday effect. Pricing drift, extreme labels and unseen routes can raise error. The scorer verifies the file structure and chart. Spotter alone measures the final accuracy.")
+    short=september["breakouts"]["distance_band"]["Up to 350"]["in_range"]["mae"]
+    long=september["breakouts"]["distance_band"]["Over 1500"]["in_range"]["mae"]
+    body(d,f"The revised September and October results are retrospective. In-range MAE was {dollars(short)} up to 350 miles and {dollars(long)} above 1,500 miles. All {september['worst']['outside_price_bounds']} largest misses were outside the price bounds.")
+    d.add_heading("Official December chart",2)
+    figure(d,ROOT/"scorer_results"/"candidate_december.png","Official December forecast for the fixed Lexington to Fort Wayne load.")
+    main_range,alt,hist=pred["december"],pred["december_without_index"],pred["historical_comparable_lane"]
+    body(d,f"For the fixed load, predicted prices were {dollars(main_range['min'])} to {dollars(main_range['max'])}. Without market index they were {dollars(alt['min'])} to {dollars(alt['max'])}. Comparable labeled loads ranged from {dollars(hist['min'])} to {dollars(hist['max'])}. Elapsed days and daily index explain the changes. The model has no explicit weekday or holiday term.")
+    d.add_heading("Reproduce and interpret",2)
+    body(d,"Install the pinned requirements and place the Spotter inputs under data/. Run python src/train.py, then python src/check.py. The model uses validation inputs for checks and daily market medians. All fitting uses labeled training only. A linear trend may miss a market reversal. The scorer reports format acceptance, and only Spotter can score the unseen prices.")
     d.save(ROOT/"docs"/"Submission_Report.docx")
 
 

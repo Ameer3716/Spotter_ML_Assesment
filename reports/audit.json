@@ -755,63 +755,107 @@
     "2025-01": {
       "rows": 4918,
       "correlation": 0.4467,
+      "in_range_rows": 4837,
+      "in_range_rpm_correlation": 0.99622,
+      "distance_correlation": -0.72123,
+      "distance_spearman": -0.78827,
       "direct_mae": 0.0729,
       "reverse_mae": 0.44298
     },
     "2025-02": {
       "rows": 4337,
       "correlation": 0.47904,
+      "in_range_rows": 4281,
+      "in_range_rpm_correlation": 0.98979,
+      "distance_correlation": -0.71508,
+      "distance_spearman": -0.7773,
       "direct_mae": 0.06273,
       "reverse_mae": 0.42357
     },
     "2025-03": {
       "rows": 5036,
       "correlation": 0.48584,
+      "in_range_rows": 4965,
+      "in_range_rpm_correlation": 0.99671,
+      "distance_correlation": -0.69741,
+      "distance_spearman": -0.75804,
       "direct_mae": 0.06643,
       "reverse_mae": 0.47906
     },
     "2025-04": {
       "rows": 4819,
       "correlation": -0.47174,
+      "in_range_rows": 4753,
+      "in_range_rpm_correlation": -0.99319,
+      "distance_correlation": 0.71319,
+      "distance_spearman": 0.77313,
       "direct_mae": 0.46039,
       "reverse_mae": 0.07174
     },
     "2025-05": {
       "rows": 4913,
       "correlation": -0.45923,
+      "in_range_rows": 4852,
+      "in_range_rpm_correlation": -0.98941,
+      "distance_correlation": 0.72461,
+      "distance_spearman": 0.78926,
       "direct_mae": 0.49777,
       "reverse_mae": 0.07097
     },
     "2025-06": {
       "rows": 4783,
       "correlation": 0.47663,
+      "in_range_rows": 4720,
+      "in_range_rpm_correlation": 0.99704,
+      "distance_correlation": -0.69983,
+      "distance_spearman": -0.75897,
       "direct_mae": 0.06987,
       "reverse_mae": 0.58529
     },
     "2025-07": {
       "rows": 4912,
       "correlation": -0.46835,
+      "in_range_rows": 4847,
+      "in_range_rpm_correlation": -0.99368,
+      "distance_correlation": 0.71612,
+      "distance_spearman": 0.77621,
       "direct_mae": 0.49378,
       "reverse_mae": 0.07136
     },
     "2025-08": {
       "rows": 4759,
       "correlation": -0.0136,
+      "in_range_rows": 4691,
+      "in_range_rpm_correlation": -0.02041,
+      "distance_correlation": 0.0152,
+      "distance_spearman": 0.01842,
       "direct_mae": 0.32709,
       "reverse_mae": 0.31491
     },
     "2025-09": {
       "rows": 4670,
       "correlation": 0.48144,
+      "in_range_rows": 4606,
+      "in_range_rpm_correlation": 0.99691,
+      "distance_correlation": -0.70083,
+      "distance_spearman": -0.76706,
       "direct_mae": 0.06622,
       "reverse_mae": 0.49751
     },
     "2025-10": {
       "rows": 4853,
       "correlation": -0.43397,
+      "in_range_rows": 4773,
+      "in_range_rpm_correlation": -0.99376,
+      "distance_correlation": 0.71515,
+      "distance_spearman": 0.7879,
       "direct_mae": 0.49036,
       "reverse_mae": 0.08289
     }
+  },
+  "validation_quote_distance_by_month": {
+    "2025-11": 0.01776,
+    "2025-12": 0.01111
   },
   "validation_quote_spearman": {
     "distance": 0.01434,
@@ -879,7 +923,7 @@
   "figures": [
     {
       "plot": "01_quote_signal",
-      "finding": "Positive in months 01, 02, 03, 06, 09 and negative in 04, 05, 07, 10. August differs.",
+      "finding": "Price per mile is positive in months 01, 02, 03, 06, 09 and negative in 04, 05, 07, 10. August differs. The quote signal tracks road miles in informative months, but the validation correlations are Nov +0.02, Dec +0.01.",
       "decision": "Exclude the field from all submission features. Use it only in an isolated August test."
     },
     {

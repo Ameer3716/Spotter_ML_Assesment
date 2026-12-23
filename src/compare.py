@@ -104,7 +104,7 @@ def main():
     record = {"entries":entries,"chosen":chosen,"hidden_cities":hidden,
               "hidden_city_scores":geo_scores,"quote_diagnostic":audit}
     safe_json(REPORTS/"model_comparison.json",record)
-    safe_json(REPORTS/"selected_model.json",asdict(model))
+    safe_json(REPORTS/"original_selected_model.json",asdict(model))
     print("Selected",model.name,flush=True)
     print("August in-range MAE without and with quote:",*[round(audit[k]["in_range"]["mae"],2)
         for k in ["without_quote","with_quote"]],flush=True)

@@ -2,7 +2,6 @@
 """Inspect the four original inputs and create the assessment figures."""
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -59,10 +58,14 @@ def round_number(value, places=5):
     return round(float(value), places) if pd.notna(value) and np.isfinite(value) else None
 
 
-def summary(name, frame):
+def source_path(name):
     path = DATA / f"{name}.csv"
-    if name == "december_chart_inputs":
-        path = ROOT / "backups" / "original" / path.name
+    backup = ROOT / "backups" / "original" / path.name
+    return backup if name == "december_chart_inputs" and backup.is_file() else path
+
+
+def summary(name, frame):
+    path = source_path(name)
     raw = pd.read_csv(path, dtype="string", keep_default_na=False, encoding="utf-8-sig")
     tokens = ("", "na", "n/a", "null", "unknown", "-1", "0", "999999")
     counts = {}
@@ -75,7 +78,8 @@ def summary(name, frame):
     for col in set(NUMERIC) & set(frame):
         original = raw[col].str.strip()
         converted = frame[col]
-        numerics[col] = {"min": round_number(converted.min()), "median": round_number(converted.median()),
+        median = converted.median() if converted.notna().any() else None
+        numerics[col] = {"min": round_number(converted.min()), "median": round_number(median),
                          "max": round_number(converted.max()), "negative": int(converted.lt(0).sum()),
                          "zero": int(converted.eq(0).sum()),
                          "nonblank_unparsed": int((original.ne("") & converted.isna()).sum()),
@@ -113,26 +117,30 @@ def save_plot(fig, file):
     plt.close(fig)
 
 
-def make_figures(train, valid, cities, month_results):
+def make_figures(train, valid, cities, month_results, validation_months):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
                          "axes.spines.top": False, "axes.spines.right": False,
                          "axes.titleweight": "bold", "axes.labelcolor": "#263642",
                          "axes.titlelocation": "left"})
     results = []
     fig, axes = plt.subplots(2, 5, figsize=(13.1, 5.4), sharex=True, sharey=True, layout="constrained")
-    for ax, (month, group) in zip(axes.flat, train.groupby(train.date.dt.strftime("%Y-%m")), strict=True):
+    in_range = train.loc[train.rpm.between(1.2,4)]
+    for ax, (month, group) in zip(axes.flat, in_range.groupby(in_range.date.dt.strftime("%Y-%m")), strict=True):
         sub = group.sample(min(950, len(group)), random_state=42)
-        corr = month_results[month]["correlation"]
+        corr = month_results[month]["in_range_rpm_correlation"]
+        distance_corr = month_results[month]["distance_spearman"]
         ax.scatter(sub.rpm, sub.quote_signal, s=6, alpha=.37, color=TEAL if corr > 0 else ORANGE, linewidths=0)
-        ax.set_title(f"{pd.Timestamp(month).strftime('%b')}  r = {corr:+.2f}")
+        ax.set_title(f"{pd.Timestamp(month).strftime('%b')}   Price/mile r {corr:+.2f}\nRoad miles rho {distance_corr:+.2f}",fontsize=9)
+        ax.set_xlim(1.2,4.0)
         ax.grid(alpha=.15)
-    fig.supxlabel("Actual dollars per mile")
+    future = ", ".join(f"{pd.Timestamp(month).strftime('%b')} {r:+.2f}" for month,r in validation_months.items())
+    fig.supxlabel(f"Actual dollars per mile (1.20 to 4.00)\nValidation quote signal vs road miles (Spearman): {future}")
     fig.supylabel("Quote signal")
     fig.suptitle("The quote signal changes meaning by month", fontweight="bold", x=.03, ha="left")
     save_plot(fig, "01_quote_signal")
     direct = [m[-2:] for m, r in month_results.items() if r["correlation"] > .25]
     reverse = [m[-2:] for m, r in month_results.items() if r["correlation"] < -.25]
-    results.append(("01_quote_signal", f"Positive in months {', '.join(direct)} and negative in {', '.join(reverse)}. August differs.",
+    results.append(("01_quote_signal", f"Price per mile is positive in months {', '.join(direct)} and negative in {', '.join(reverse)}. August differs. The quote signal tracks road miles in informative months, but the validation correlations are {future}.",
                     "Exclude the field from all submission features. Use it only in an isolated August test."))
 
     fig, axes = plt.subplots(1, 2, figsize=(10.1, 3.7), layout="constrained")
@@ -202,17 +210,21 @@ def make_figures(train, valid, cities, month_results):
 
 
 def main():
-    train, valid, dec, template = [
-        load_csv(n, path=(ROOT / "backups" / "original" / f"{n}.csv") if n == "december_chart_inputs" else None)
-        for n in REQUIRED
-    ]
+    train, valid, dec, template = [load_csv(n,path=source_path(n)) for n in REQUIRED]
     train["rpm"] = train.posted_rate / train.distance
     month_results = {}
     for month, group in train.groupby(train.date.dt.strftime("%Y-%m")):
+        ordinary = group.loc[group.rpm.between(1.2,4)]
         month_results[month] = {
             "rows": int(len(group)), "correlation": round_number(group.rpm.corr(group.quote_signal)),
+            "in_range_rows":int(len(ordinary)),
+            "in_range_rpm_correlation":round_number(ordinary.rpm.corr(ordinary.quote_signal)),
+            "distance_correlation":round_number(group.distance.corr(group.quote_signal)),
+            "distance_spearman":round_number(group.distance.corr(group.quote_signal,method="spearman")),
             "direct_mae": round_number((group.quote_signal - group.rpm).abs().mean()),
             "reverse_mae": round_number((4.15 - group.quote_signal - group.rpm).abs().mean())}
+    validation_months = {month:round_number(group.distance.corr(group.quote_signal,method="spearman"))
+                         for month,group in valid.groupby(valid.date.dt.strftime("%Y-%m"))}
 
     coords_train, coords_valid = city_coordinates(train), city_coordinates(valid)
     coords = pd.concat([coords_train, coords_valid], ignore_index=True).drop_duplicates()
@@ -230,6 +242,7 @@ def main():
                    for name, f in zip(REQUIRED, (train,valid,dec,template), strict=True)},
         "target":"posted_rate", "identifier":"load_id", "time":"date",
         "quote_by_month": month_results,
+        "validation_quote_distance_by_month":validation_months,
         "validation_quote_spearman": {col: round_number(valid.quote_signal.corr(valid[col], method="spearman"))
                                       for col in ("distance","weight","market_index")},
         "validation_quote_equipment_medians": {k:round_number(v) for k,v in valid.groupby("equipment").quote_signal.median().items()},
@@ -254,7 +267,7 @@ def main():
         "validation_nov_dec": {key:int(value) for key,value in valid.date.dt.strftime("%Y-%m").value_counts().sort_index().items()},
         "historical_fixed_lane_330_to_390_mi": {"rows":int(len(lane)), "min":round_number(lane.posted_rate.min()),
                                              "median":round_number(lane.posted_rate.median()), "max":round_number(lane.posted_rate.max())},
-        "figures": make_figures(train,valid,coords,month_results),
+        "figures": make_figures(train,valid,coords,month_results,validation_months),
     }
     safe_json(REPORTS / "audit.json", result)
     print(json.dumps(result, indent=2, default=str))

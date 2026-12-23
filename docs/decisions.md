@@ -1,4 +1,7 @@
-﻿# Freight rate prediction decisions
+# Freight rate prediction decisions
+
+> Steps 0 through 11 record the original model. See the price level revision below for the current model. September and October are no longer an untouched test.
+
 
 ## Phase 0 | Source requirements
 
@@ -86,3 +89,15 @@
 **What, why and how.** Built docs/Submission_Report.docx from the decisions and verified results. It covers the data corrections, quote diagnostic, chronological split, model comparison, full and in-range holdout findings, official December chart, limitations and commands.
 
 **Result.** Reopened and rendered all four pages. Verified the tables, two embedded figures and core quoted scores against the JSON outputs. LibreOffice was not available on the host, so layout was checked with a local DOCX renderer. Its evaluation markings appear only in the temporary render. The delivered DOCX has no such markings.
+
+## Price level revision
+
+**What and why.** The original model underpredicted in September and October. After seeing this, tested a linear trend in the price level. Those two months are no longer an untouched holdout. The six overlapping two-month windows start in April through September. Each fit uses only dates before the window.
+
+**How.** Version A adds days since January 1, 2025 to the Ridge stage only. Version B fits a linear level using daily median market index and days to explain daily median log price per mile residuals. LightGBM handles individual load effects using physical and route features. The stages alternate three times, followed by a final level fit. Neither trend version feeds an elapsed-day counter to LightGBM. Version B also excludes weekday and market index from its tree.
+
+**Result.** Equally weighting the six full-window MAEs gave $126.82 for the original, $121.58 for A and $111.12 for B. Mean signed biases were -$71.43, +$1.76 and -$7.93. Both trend versions worsened July and August. The revised September and October MAE was $103.09 and bias was -$64.81. These are retrospective figures. Stored every window in reports/trend_comparison.csv and selected B by average MAE.
+
+**Audit and outputs.** The quote plot shows $1.20 to $4.00 per mile. Absolute road-mile Spearman correlations were 0.76 to 0.79 in the informative months, with both signs. November and December were +0.018 and +0.011. The December audit uses the supplied file when its original backup is absent. Rebuilt both prediction files and ran the unchanged scorer. December estimates were $837.30 to $867.38, with a largest daily movement of $10.66. The model without market index gave $852.09 to $856.74. All main December predictions were inside the comparable historical range.
+
+**Verification.** In a clean copy, the audit passed with both a blank and a filled December input and no backup. Two training and scorer runs produced identical prediction files and chart. The reviewer report was rebuilt with the revised comparison and reopened to check the layout and figures.

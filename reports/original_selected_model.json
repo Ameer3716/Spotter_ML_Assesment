@@ -1,0 +1,9 @@
+
+{
+  "name": "Linear level + LightGBM robust log RPM",
+  "family": "level",
+  "target": "log_rpm",
+  "loss": "robust",
+  "geo": true,
+  "params": {}
+}

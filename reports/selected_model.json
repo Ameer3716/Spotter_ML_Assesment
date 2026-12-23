@@ -1,8 +1,9 @@
 {
-  "name": "Linear level + LightGBM robust log RPM",
+  "name": "Daily residual level plus LightGBM",
   "family": "level",
   "target": "log_rpm",
   "loss": "robust",
   "geo": true,
-  "params": {}
+  "params": {},
+  "trend": "daily_alternating"
 }
