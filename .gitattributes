@@ -1,0 +1,2 @@
+/score.py -text
+*.csv text eol=lf

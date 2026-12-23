@@ -19,12 +19,10 @@ Use Python 3.12. Create or reuse a virtual environment. Install the supplied sco
 
 Use the virtual environment's Python for the commands below. The example commands assume it is active. Put your original Spotter files in data/ with these names.
 
-| Input | Use |
-| --- | --- |
-| train_test.csv | Fit all model weights and learned preprocessing |
-| validation.csv | Score the supplied input rows and take December daily index medians |
-| validation_predictions_template.csv | Supply the exact output ID order |
-| december_chart_inputs.csv | Supply the fixed lane and daily dates |
+- train_test.csv supplies labels and inputs for learning.
+- validation.csv supplies the future input rows and December daily index medians.
+- validation_predictions_template.csv supplies the exact output ID order.
+- december_chart_inputs.csv supplies the fixed lane and daily dates.
 
 ## Recreate the outputs
 

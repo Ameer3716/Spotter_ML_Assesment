@@ -80,3 +80,9 @@
 **What, why and how.** Added setup and reproduction instructions and verified them in a clean temporary folder containing only source, the frozen configuration and copies of the original assessment inputs. Ran src/train.py twice, compared SHA256 hashes across both runs and the delivery directory, then ran the scorer from the clean folder.
 
 **Result.** Both runs produced identical validation and December CSVs, including the sensitivity and repository copies. The clean copy scorer passed. The scorer and three untouched source CSVs still matched their original hashes. The six December input fields and row order were unchanged. The repository keeps a copy of the completed December CSV in reports/. Original inputs and the brief are excluded from version control.
+
+## Step 11 | Reviewer report
+
+**What, why and how.** Built docs/Submission_Report.docx from the decisions and verified results. It covers the data corrections, quote diagnostic, chronological split, model comparison, full and in-range holdout findings, official December chart, limitations and commands.
+
+**Result.** Reopened and rendered all four pages. Verified the tables, two embedded figures and core quoted scores against the JSON outputs. LibreOffice was not available on the host, so layout was checked with a local DOCX renderer. Its evaluation markings appear only in the temporary render. The delivered DOCX has no such markings.
