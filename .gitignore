@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+backups/
+data/*.csv
+Freight_Rate_ML_Assessment.pdf
+learning/
+reports/private/
+tmp/

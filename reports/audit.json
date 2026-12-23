@@ -1,0 +1,911 @@
+{
+  "inputs": {
+    "train_test": {
+      "shape": [
+        48000,
+        14
+      ],
+      "columns": [
+        "load_id",
+        "pickup",
+        "delivery",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "distance",
+        "equipment",
+        "weight",
+        "date",
+        "market_index",
+        "quote_signal",
+        "posted_rate"
+      ],
+      "types": {
+        "load_id": "string",
+        "pickup": "string",
+        "delivery": "string",
+        "pickup_lat": "float64",
+        "pickup_lon": "float64",
+        "delivery_lat": "float64",
+        "delivery_lon": "float64",
+        "distance": "float64",
+        "equipment": "string",
+        "weight": "float64",
+        "date": "datetime64[ns]",
+        "market_index": "float64",
+        "quote_signal": "float64",
+        "posted_rate": "float64"
+      },
+      "missing": {
+        "load_id": 0,
+        "pickup": 0,
+        "delivery": 0,
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "equipment": 0,
+        "weight": 300,
+        "date": 0,
+        "market_index": 374,
+        "quote_signal": 0,
+        "posted_rate": 0
+      },
+      "token_counts": {
+        "weight": {
+          "(blank)": 300
+        },
+        "market_index": {
+          "(blank)": 374
+        }
+      },
+      "numeric": {
+        "delivery_lat": {
+          "min": 28.35765,
+          "median": 35.29479,
+          "max": 44.30296,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "delivery_lon": {
+          "min": -121.69849,
+          "median": -87.52871,
+          "max": -69.5,
+          "negative": 48000,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "distance": {
+          "min": 70.0,
+          "median": 953.3,
+          "max": 3439.8,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "market_index": {
+          "min": 0.67639,
+          "median": 1.0558,
+          "max": 1.46778,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "pickup_lat": {
+          "min": 28.35765,
+          "median": 35.29479,
+          "max": 44.30296,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "pickup_lon": {
+          "min": -121.69849,
+          "median": -88.08915,
+          "max": -69.5,
+          "negative": 48000,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "posted_rate": {
+          "min": 57.22,
+          "median": 2030.76,
+          "max": 25533.0,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "quote_signal": {
+          "min": 0.69228,
+          "median": 2.05575,
+          "max": 3.61035,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "weight": {
+          "min": -47500.0,
+          "median": 31436.5,
+          "max": 47500.0,
+          "negative": 292,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        }
+      },
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "id_blank": 0,
+      "date_min": "2025-01-01",
+      "date_max": "2025-10-31",
+      "bad_dates": 0,
+      "pickup_counts": {
+        "Oklahoma City": 1242,
+        "Lexington": 1209,
+        "Bakersfield": 1193,
+        "Fort Wayne": 1170,
+        "Hartford": 1150,
+        "Richmond": 1140,
+        "Nashville": 1124,
+        "Phoenix": 1121,
+        "Baton Rouge": 1115,
+        "Mobile": 1094,
+        "Cincinnati": 1080,
+        "Shreveport": 1062,
+        "Kansas City": 1053,
+        "Columbia": 1049,
+        "Atlanta": 1029,
+        "San Antonio": 972,
+        "Philadelphia": 946,
+        "Los Angeles": 945,
+        "Milwaukee": 944,
+        "Tucson": 944,
+        "Syracuse": 907,
+        "Montgomery": 884,
+        "Greensboro": 865,
+        "Memphis": 852,
+        "Charleston": 848,
+        "Grand Rapids": 844,
+        "Amarillo": 836,
+        "Fresno": 827,
+        "New York": 816,
+        "Albany": 811,
+        "Lubbock": 796,
+        "El Paso": 768,
+        "Chattanooga": 745,
+        "Toledo": 745,
+        "Buffalo": 738,
+        "Houston": 723,
+        "Jacksonville": 666,
+        "Green Bay": 662,
+        "Reno": 642,
+        "Tulsa": 633,
+        "Raleigh": 607,
+        "Boston": 603,
+        "Corpus Christi": 596,
+        "Albuquerque": 581,
+        "Harrisburg": 574,
+        "Dayton": 543,
+        "Tampa": 542,
+        "Indianapolis": 539,
+        "Madison": 499,
+        "Savannah": 488,
+        "Baltimore": 478,
+        "Little Rock": 457,
+        "San Francisco": 453,
+        "Providence": 425,
+        "Salt Lake City": 394,
+        "Austin": 393,
+        "New Orleans": 385,
+        "Birmingham": 364,
+        "Louisville": 344,
+        "Detroit": 337,
+        "Washington": 337,
+        "St. Louis": 318,
+        "Las Vegas": 277,
+        "Dallas": 276
+      },
+      "pickup_extra_spaces": 0,
+      "pickup_normalized_collisions": 0,
+      "delivery_counts": {
+        "Lexington": 1197,
+        "Fort Wayne": 1176,
+        "Baton Rouge": 1167,
+        "Bakersfield": 1156,
+        "Hartford": 1143,
+        "Oklahoma City": 1140,
+        "Richmond": 1109,
+        "Atlanta": 1096,
+        "Phoenix": 1090,
+        "Mobile": 1089,
+        "Cincinnati": 1084,
+        "Columbia": 1071,
+        "Nashville": 1064,
+        "Tucson": 997,
+        "Shreveport": 983,
+        "Kansas City": 980,
+        "San Antonio": 965,
+        "Philadelphia": 959,
+        "Los Angeles": 955,
+        "Syracuse": 926,
+        "Memphis": 912,
+        "Montgomery": 903,
+        "Grand Rapids": 894,
+        "Milwaukee": 859,
+        "Charleston": 851,
+        "Amarillo": 850,
+        "New York": 833,
+        "Albany": 812,
+        "Greensboro": 804,
+        "El Paso": 769,
+        "Fresno": 763,
+        "Lubbock": 754,
+        "Buffalo": 753,
+        "Jacksonville": 746,
+        "Houston": 718,
+        "Toledo": 710,
+        "Chattanooga": 708,
+        "Green Bay": 660,
+        "Raleigh": 656,
+        "Reno": 653,
+        "Tulsa": 647,
+        "Dayton": 622,
+        "Boston": 619,
+        "Corpus Christi": 593,
+        "Albuquerque": 572,
+        "Indianapolis": 553,
+        "Tampa": 553,
+        "Harrisburg": 540,
+        "Savannah": 528,
+        "Baltimore": 488,
+        "Little Rock": 471,
+        "San Francisco": 467,
+        "Madison": 457,
+        "Austin": 441,
+        "Providence": 415,
+        "Salt Lake City": 406,
+        "New Orleans": 373,
+        "Louisville": 367,
+        "Washington": 366,
+        "St. Louis": 344,
+        "Birmingham": 318,
+        "Detroit": 307,
+        "Dallas": 306,
+        "Las Vegas": 292
+      },
+      "delivery_extra_spaces": 0,
+      "delivery_normalized_collisions": 0,
+      "equipment_counts": {
+        "Dry Van": 27202,
+        "Reefer": 12045,
+        "Flatbed": 8753
+      },
+      "equipment_extra_spaces": 0,
+      "equipment_normalized_collisions": 0,
+      "same_city": 0,
+      "road_distance": {
+        "straight_zero": 0,
+        "road_shorter_than_straight": 0,
+        "road_over_twice_straight": 22,
+        "ratio_quantiles": {
+          "0.0": 1.0581,
+          "0.01": 1.12961,
+          "0.5": 1.18224,
+          "0.99": 1.40395,
+          "1.0": 9.63502
+        }
+      }
+    },
+    "validation": {
+      "shape": [
+        12000,
+        13
+      ],
+      "columns": [
+        "load_id",
+        "pickup",
+        "delivery",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "distance",
+        "equipment",
+        "weight",
+        "date",
+        "market_index",
+        "quote_signal"
+      ],
+      "types": {
+        "load_id": "string",
+        "pickup": "string",
+        "delivery": "string",
+        "pickup_lat": "float64",
+        "pickup_lon": "float64",
+        "delivery_lat": "float64",
+        "delivery_lon": "float64",
+        "distance": "float64",
+        "equipment": "string",
+        "weight": "float64",
+        "date": "datetime64[ns]",
+        "market_index": "float64",
+        "quote_signal": "float64"
+      },
+      "missing": {
+        "load_id": 0,
+        "pickup": 0,
+        "delivery": 0,
+        "pickup_lat": 0,
+        "pickup_lon": 0,
+        "delivery_lat": 0,
+        "delivery_lon": 0,
+        "distance": 0,
+        "equipment": 0,
+        "weight": 165,
+        "date": 0,
+        "market_index": 249,
+        "quote_signal": 0
+      },
+      "token_counts": {
+        "weight": {
+          "(blank)": 165
+        },
+        "market_index": {
+          "(blank)": 249
+        }
+      },
+      "numeric": {
+        "delivery_lat": {
+          "min": 25.5,
+          "median": 35.29479,
+          "max": 44.30296,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "delivery_lon": {
+          "min": -121.69849,
+          "median": -87.52871,
+          "max": -69.5,
+          "negative": 12000,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "distance": {
+          "min": 70.0,
+          "median": 953.6,
+          "max": 3325.7,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "market_index": {
+          "min": 0.72361,
+          "median": 0.9229,
+          "max": 1.09895,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "pickup_lat": {
+          "min": 25.5,
+          "median": 35.29479,
+          "max": 44.30296,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "pickup_lon": {
+          "min": -121.69849,
+          "median": -87.52871,
+          "max": -69.5,
+          "negative": 12000,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "quote_signal": {
+          "min": 1.23476,
+          "median": 2.05123,
+          "max": 2.89635,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "weight": {
+          "min": -47500.0,
+          "median": 31193.0,
+          "max": 47500.0,
+          "negative": 145,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        }
+      },
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "id_blank": 0,
+      "date_min": "2025-11-01",
+      "date_max": "2025-12-31",
+      "bad_dates": 0,
+      "pickup_counts": {
+        "Lexington": 301,
+        "Fort Wayne": 290,
+        "Phoenix": 284,
+        "Hartford": 268,
+        "Baton Rouge": 266,
+        "Mobile": 264,
+        "Bakersfield": 264,
+        "Richmond": 260,
+        "Nashville": 256,
+        "Cincinnati": 250,
+        "San Antonio": 246,
+        "Kansas City": 245,
+        "Oklahoma City": 243,
+        "Tucson": 243,
+        "Columbia": 242,
+        "Atlanta": 239,
+        "Shreveport": 234,
+        "Philadelphia": 229,
+        "Milwaukee": 222,
+        "Syracuse": 220,
+        "New York": 211,
+        "Montgomery": 207,
+        "Albany": 203,
+        "Lubbock": 201,
+        "Amarillo": 199,
+        "Grand Rapids": 197,
+        "Los Angeles": 197,
+        "Charleston": 197,
+        "Memphis": 191,
+        "Greensboro": 189,
+        "Fresno": 186,
+        "Houston": 172,
+        "Reno": 171,
+        "Chattanooga": 171,
+        "Tulsa": 168,
+        "Toledo": 164,
+        "Green Bay": 154,
+        "Buffalo": 151,
+        "Jacksonville": 149,
+        "Tampa": 148,
+        "El Paso": 148,
+        "Savannah": 146,
+        "Corpus Christi": 141,
+        "Boston": 137,
+        "Albuquerque": 134,
+        "Dayton": 126,
+        "Harrisburg": 125,
+        "Indianapolis": 122,
+        "Madison": 121,
+        "Raleigh": 121,
+        "Jackson": 118,
+        "Little Rock": 118,
+        "Baltimore": 109,
+        "Providence": 107,
+        "Austin": 105,
+        "San Francisco": 104,
+        "Knoxville": 93,
+        "New Orleans": 93,
+        "Allentown": 90,
+        "Laredo": 89,
+        "Salt Lake City": 89,
+        "Charlotte": 88,
+        "Norfolk": 88,
+        "Birmingham": 85,
+        "San Diego": 84,
+        "Detroit": 83,
+        "Louisville": 83,
+        "Washington": 83,
+        "Chicago": 75,
+        "St. Louis": 72,
+        "Dallas": 70,
+        "Las Vegas": 61
+      },
+      "pickup_extra_spaces": 0,
+      "pickup_normalized_collisions": 0,
+      "delivery_counts": {
+        "Bakersfield": 299,
+        "Oklahoma City": 290,
+        "Lexington": 282,
+        "Hartford": 279,
+        "Richmond": 270,
+        "Fort Wayne": 268,
+        "Columbia": 267,
+        "Phoenix": 259,
+        "Nashville": 253,
+        "Mobile": 251,
+        "Cincinnati": 248,
+        "Tucson": 243,
+        "Baton Rouge": 242,
+        "Syracuse": 240,
+        "Atlanta": 238,
+        "Philadelphia": 232,
+        "Montgomery": 225,
+        "Memphis": 223,
+        "Milwaukee": 223,
+        "Los Angeles": 219,
+        "Shreveport": 215,
+        "Charleston": 211,
+        "San Antonio": 210,
+        "Fresno": 206,
+        "Kansas City": 204,
+        "Greensboro": 198,
+        "Grand Rapids": 197,
+        "New York": 189,
+        "Amarillo": 189,
+        "Lubbock": 181,
+        "Albany": 180,
+        "Toledo": 177,
+        "Jacksonville": 177,
+        "Buffalo": 173,
+        "Reno": 169,
+        "El Paso": 168,
+        "Chattanooga": 163,
+        "Tulsa": 151,
+        "Houston": 149,
+        "Boston": 149,
+        "Green Bay": 147,
+        "Albuquerque": 143,
+        "Corpus Christi": 142,
+        "Raleigh": 135,
+        "Dayton": 128,
+        "Savannah": 127,
+        "Tampa": 126,
+        "Indianapolis": 124,
+        "Madison": 120,
+        "Harrisburg": 118,
+        "Baltimore": 116,
+        "San Diego": 107,
+        "Laredo": 106,
+        "Little Rock": 104,
+        "Chicago": 104,
+        "Detroit": 103,
+        "Salt Lake City": 101,
+        "San Francisco": 101,
+        "Austin": 91,
+        "Charlotte": 88,
+        "St. Louis": 87,
+        "Providence": 87,
+        "New Orleans": 86,
+        "Louisville": 85,
+        "Norfolk": 84,
+        "Allentown": 81,
+        "Birmingham": 78,
+        "Washington": 77,
+        "Knoxville": 77,
+        "Jackson": 75,
+        "Las Vegas": 75,
+        "Dallas": 70
+      },
+      "delivery_extra_spaces": 0,
+      "delivery_normalized_collisions": 0,
+      "equipment_counts": {
+        "Dry Van": 6780,
+        "Reefer": 3051,
+        "Flatbed": 2169
+      },
+      "equipment_extra_spaces": 0,
+      "equipment_normalized_collisions": 0,
+      "same_city": 0,
+      "road_distance": {
+        "straight_zero": 0,
+        "road_shorter_than_straight": 0,
+        "road_over_twice_straight": 16,
+        "ratio_quantiles": {
+          "0.0": 1.09878,
+          "0.01": 1.1283,
+          "0.5": 1.18225,
+          "0.99": 1.41382,
+          "1.0": 78.50073
+        }
+      }
+    },
+    "december_chart_inputs": {
+      "shape": [
+        31,
+        7
+      ],
+      "columns": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "date",
+        "predicted_rate"
+      ],
+      "types": {
+        "pickup": "string",
+        "delivery": "string",
+        "distance": "float64",
+        "equipment": "string",
+        "weight": "float64",
+        "date": "datetime64[ns]",
+        "predicted_rate": "float64"
+      },
+      "missing": {
+        "pickup": 0,
+        "delivery": 0,
+        "distance": 0,
+        "equipment": 0,
+        "weight": 0,
+        "date": 0,
+        "predicted_rate": 31
+      },
+      "token_counts": {
+        "predicted_rate": {
+          "(blank)": 31
+        }
+      },
+      "numeric": {
+        "distance": {
+          "min": 360.0,
+          "median": 360.0,
+          "max": 360.0,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "predicted_rate": {
+          "min": null,
+          "median": null,
+          "max": null,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        },
+        "weight": {
+          "min": 32000.0,
+          "median": 32000.0,
+          "max": 32000.0,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        }
+      },
+      "duplicate_rows": 0,
+      "duplicate_ids": null,
+      "id_blank": null,
+      "date_min": "2025-12-01",
+      "date_max": "2025-12-31",
+      "bad_dates": 0,
+      "pickup_counts": {
+        "Lexington": 31
+      },
+      "pickup_extra_spaces": 0,
+      "pickup_normalized_collisions": 0,
+      "delivery_counts": {
+        "Fort Wayne": 31
+      },
+      "delivery_extra_spaces": 0,
+      "delivery_normalized_collisions": 0,
+      "equipment_counts": {
+        "Dry Van": 31
+      },
+      "equipment_extra_spaces": 0,
+      "equipment_normalized_collisions": 0,
+      "same_city": 0
+    },
+    "validation_predictions_template": {
+      "shape": [
+        12000,
+        2
+      ],
+      "columns": [
+        "load_id",
+        "predicted_rate"
+      ],
+      "types": {
+        "load_id": "string",
+        "predicted_rate": "float64"
+      },
+      "missing": {
+        "load_id": 0,
+        "predicted_rate": 12000
+      },
+      "token_counts": {
+        "predicted_rate": {
+          "(blank)": 12000
+        }
+      },
+      "numeric": {
+        "predicted_rate": {
+          "min": null,
+          "median": null,
+          "max": null,
+          "negative": 0,
+          "zero": 0,
+          "nonblank_unparsed": 0,
+          "currency_or_comma": 0
+        }
+      },
+      "duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "id_blank": 0,
+      "date_min": null,
+      "date_max": null,
+      "bad_dates": null
+    }
+  },
+  "target": "posted_rate",
+  "identifier": "load_id",
+  "time": "date",
+  "quote_by_month": {
+    "2025-01": {
+      "rows": 4918,
+      "correlation": 0.4467,
+      "direct_mae": 0.0729,
+      "reverse_mae": 0.44298
+    },
+    "2025-02": {
+      "rows": 4337,
+      "correlation": 0.47904,
+      "direct_mae": 0.06273,
+      "reverse_mae": 0.42357
+    },
+    "2025-03": {
+      "rows": 5036,
+      "correlation": 0.48584,
+      "direct_mae": 0.06643,
+      "reverse_mae": 0.47906
+    },
+    "2025-04": {
+      "rows": 4819,
+      "correlation": -0.47174,
+      "direct_mae": 0.46039,
+      "reverse_mae": 0.07174
+    },
+    "2025-05": {
+      "rows": 4913,
+      "correlation": -0.45923,
+      "direct_mae": 0.49777,
+      "reverse_mae": 0.07097
+    },
+    "2025-06": {
+      "rows": 4783,
+      "correlation": 0.47663,
+      "direct_mae": 0.06987,
+      "reverse_mae": 0.58529
+    },
+    "2025-07": {
+      "rows": 4912,
+      "correlation": -0.46835,
+      "direct_mae": 0.49378,
+      "reverse_mae": 0.07136
+    },
+    "2025-08": {
+      "rows": 4759,
+      "correlation": -0.0136,
+      "direct_mae": 0.32709,
+      "reverse_mae": 0.31491
+    },
+    "2025-09": {
+      "rows": 4670,
+      "correlation": 0.48144,
+      "direct_mae": 0.06622,
+      "reverse_mae": 0.49751
+    },
+    "2025-10": {
+      "rows": 4853,
+      "correlation": -0.43397,
+      "direct_mae": 0.49036,
+      "reverse_mae": 0.08289
+    }
+  },
+  "validation_quote_spearman": {
+    "distance": 0.01434,
+    "weight": 0.01649,
+    "market_index": -0.03064
+  },
+  "validation_quote_equipment_medians": {
+    "Dry Van": 2.05241,
+    "Flatbed": 2.04945,
+    "Reefer": 2.05178
+  },
+  "market_days_with_multiple_values": {
+    "training": 304,
+    "validation": 61
+  },
+  "median_daily_index_iqr": {
+    "training": 0.03324,
+    "validation": 0.03267
+  },
+  "market_missing_without_same_day_value": {
+    "training": 0,
+    "validation": 0
+  },
+  "suspect_rate_rows": 675,
+  "rpm_distance_spearman": -0.73566,
+  "rpm_market_spearman": 0.17976,
+  "new_cities": [
+    "Allentown",
+    "Charlotte",
+    "Chicago",
+    "Jackson",
+    "Knoxville",
+    "Laredo",
+    "Norfolk",
+    "San Diego"
+  ],
+  "new_city_rows": 1447,
+  "city_count": 72,
+  "cities_with_multiple_coordinate_pairs": 0,
+  "same_features_groups": 0,
+  "same_features_price_gap_over_100": 0,
+  "training_only_columns": [
+    "posted_rate"
+  ],
+  "validation_columns_absent_in_december": [
+    "delivery_lat",
+    "delivery_lon",
+    "load_id",
+    "market_index",
+    "pickup_lat",
+    "pickup_lon",
+    "quote_signal"
+  ],
+  "template_id_match": true,
+  "validation_nov_dec": {
+    "2025-11": 5836,
+    "2025-12": 6164
+  },
+  "historical_fixed_lane_330_to_390_mi": {
+    "rows": 21,
+    "min": 757.93,
+    "median": 807.89,
+    "max": 934.37
+  },
+  "figures": [
+    {
+      "plot": "01_quote_signal",
+      "finding": "Positive in months 01, 02, 03, 06, 09 and negative in 04, 05, 07, 10. August differs.",
+      "decision": "Exclude the field from all submission features. Use it only in an isolated August test."
+    },
+    {
+      "plot": "02_price_distributions",
+      "finding": "675 training rows fall outside $1.20 to $4.00 per mile.",
+      "decision": "Keep every valid test row in the headline metrics and compare with an in-range slice."
+    },
+    {
+      "plot": "03_distance_and_equipment",
+      "finding": "Distance and price per mile have Spearman correlation -0.74.",
+      "decision": "Use mileage and equipment in the model and in a strong baseline."
+    },
+    {
+      "plot": "04_weekly_prices",
+      "finding": "Weekly rate and market index move through the year. Validation provides the index only.",
+      "decision": "Test a model with a separate linear market effect. Leave future labels unavailable."
+    },
+    {
+      "plot": "05_weight",
+      "finding": "292 training weights have the wrong sign.",
+      "decision": "Take the absolute value. Impute missing weights from the fit rows and keep a missing flag."
+    },
+    {
+      "plot": "06_city_map",
+      "finding": "8 city names are absent from training.",
+      "decision": "Use continuous geography and test a city holdout. No external map data is needed."
+    }
+  ]
+}

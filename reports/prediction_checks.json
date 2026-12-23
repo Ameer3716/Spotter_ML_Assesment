@@ -1,0 +1,52 @@
+{
+  "candidate": "Linear level + LightGBM robust log RPM",
+  "fit_rows": 47325,
+  "excluded_fit_rows": 675,
+  "validation": {
+    "n": 12000,
+    "min": 187.97415316354179,
+    "median": 1993.01446979292,
+    "mean": 2307.2639644695273,
+    "max": 6653.215101189455
+  },
+  "december": {
+    "n": 31,
+    "min": 803.424404363905,
+    "median": 811.8461310735399,
+    "mean": 813.3734051086426,
+    "max": 823.9899661022953
+  },
+  "december_without_index": {
+    "n": 31,
+    "min": 818.7504469534032,
+    "median": 827.0107103595684,
+    "mean": 827.6393882407372,
+    "max": 837.1296602347448
+  },
+  "december_daily_index": {
+    "n": 31,
+    "min": 0.82947,
+    "median": 0.92106,
+    "mean": 0.9346051612903225,
+    "max": 1.045485
+  },
+  "validation_rate_per_mile": {
+    "n": 12000,
+    "min": 1.6482673215389623,
+    "median": 2.1006154133752766,
+    "mean": 2.139207535671913,
+    "max": 3.4074987758427455
+  },
+  "validation_rpm_outside_fit_bounds": 0,
+  "december_max_daily_change": 7.99394999897379,
+  "december_max_change_date": "2025-12-20",
+  "december_outside_historical_range": 0,
+  "december_market_vs_no_market_mean_abs_difference": 14.265983132094458,
+  "historical_comparable_lane": {
+    "n": 21,
+    "min": 757.93,
+    "median": 807.89,
+    "mean": 823.3142857142857,
+    "max": 934.37
+  }
+}

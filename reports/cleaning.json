@@ -1,0 +1,50 @@
+{
+  "May to June": {
+    "removed_fit_prices": 274,
+    "flagged_test_prices": 124,
+    "fit_weight_median": 31454.0,
+    "fit_market_fallback": 1.038665,
+    "fit": {
+      "rows": 18836,
+      "weight_sign_fixes": 123,
+      "weight_fills": 122,
+      "index_fills": 146
+    },
+    "test": {
+      "rows": 9696,
+      "weight_sign_fixes": 70,
+      "weight_fills": 54,
+      "index_fills": 85
+    },
+    "submission_inputs": {
+      "rows": 12000,
+      "weight_sign_fixes": 145,
+      "weight_fills": 165,
+      "index_fills": 249
+    }
+  },
+  "July to August": {
+    "removed_fit_prices": 398,
+    "flagged_test_prices": 133,
+    "fit_weight_median": 31488.0,
+    "fit_market_fallback": 1.14416,
+    "fit": {
+      "rows": 28408,
+      "weight_sign_fixes": 189,
+      "weight_fills": 175,
+      "index_fills": 230
+    },
+    "test": {
+      "rows": 9671,
+      "weight_sign_fixes": 37,
+      "weight_fills": 58,
+      "index_fills": 69
+    },
+    "submission_inputs": {
+      "rows": 12000,
+      "weight_sign_fixes": 145,
+      "weight_fills": 165,
+      "index_fills": 249
+    }
+  }
+}

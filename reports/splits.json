@@ -1,0 +1,70 @@
+{
+  "May to June": {
+    "fit": {
+      "rows": 19110,
+      "start": "2025-01-01",
+      "end": "2025-04-30"
+    },
+    "test": {
+      "rows": 9696,
+      "start": "2025-05-01",
+      "end": "2025-06-30"
+    }
+  },
+  "July to August": {
+    "fit": {
+      "rows": 28806,
+      "start": "2025-01-01",
+      "end": "2025-06-30"
+    },
+    "test": {
+      "rows": 9671,
+      "start": "2025-07-01",
+      "end": "2025-08-31"
+    }
+  },
+  "September to October": {
+    "fit": {
+      "rows": 38477,
+      "start": "2025-01-01",
+      "end": "2025-08-31"
+    },
+    "test": {
+      "rows": 9523,
+      "start": "2025-09-01",
+      "end": "2025-10-31"
+    }
+  },
+  "August diagnostic": {
+    "fit": {
+      "rows": 33718,
+      "start": "2025-01-01",
+      "end": "2025-07-31"
+    },
+    "test": {
+      "rows": 4759,
+      "start": "2025-08-01",
+      "end": "2025-08-31"
+    }
+  },
+  "Hidden cities": {
+    "fit": {
+      "rows": 21998,
+      "start": "2025-01-01",
+      "end": "2025-06-30"
+    },
+    "test": {
+      "rows": 2327,
+      "start": "2025-07-01",
+      "end": "2025-08-31"
+    },
+    "cities": [
+      "Atlanta",
+      "Hartford",
+      "Memphis",
+      "Montgomery",
+      "Richmond",
+      "Syracuse"
+    ]
+  }
+}
